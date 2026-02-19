@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transcript & Certificate Collection — ICMHS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:   #003366;
+    --blue:   #0066cc;
+    --gold:   #c9a84c;
+    --light:  #f7f8fc;
+    --border: #dce3ed;
+    --text:   #1a2235;
+    --muted:  #6b7a99;
+    --white:  #ffffff;
+  }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    background: var(--light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 15% 10%, rgba(0,51,102,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at 85% 90%, rgba(0,102,204,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.03) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── Card ── */
+  .card {
+    position: relative;
+    z-index: 1;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow:
+      0 2px 4px rgba(0,0,0,0.04),
+      0 8px 32px rgba(0,51,102,0.10),
+      0 0 0 1px rgba(0,51,102,0.06);
+    width: 100%;
+    max-width: 520px;
+    overflow: hidden;
+    animation: cardRise 0.6s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes cardRise {
+    from { opacity: 0; transform: translateY(28px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Top accent bar */
+  .accent-bar {
+    height: 5px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--blue) 50%, var(--gold) 100%);
+  }
+
+  /* ── Header ── */
+  .card-header {
+    padding: 36px 40px 28px;
+    text-align: center;
+    background: linear-gradient(180deg, #fafbff 0%, var(--white) 100%);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-ring {
+    width: 90px; height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    padding: 3px;
+    margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,51,102,0.25);
+    animation: logoFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-4px); }
+  }
+
+  .logo-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .logo-inner img {
+    width: 72px; height: 72px;
+    object-fit: contain; border-radius: 50%;
+  }
+
+  .college-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.10em; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 2px;
+    animation: fadeUp 0.6s 0.15s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .college-tagline {
+    font-size: 11px; color: var(--muted);
+    font-style: italic; letter-spacing: 0.04em;
+    animation: fadeUp 0.6s 0.20s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Body ── */
+  .card-body { padding: 36px 40px 32px; text-align: center; }
+
+  .form-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px; font-weight: 700; letter-spacing: 0.03em;
+    padding: 10px 24px; border-radius: 40px; margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(0,51,102,0.25);
+    animation: fadeUp 0.6s 0.25s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .badge-icon {
+    font-size: 18px;
+    animation: iconPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes iconPulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.15); }
+  }
+
+  .description {
+    font-size: 14.5px; color: var(--muted);
+    line-height: 1.75; margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.32s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .description strong { color: var(--navy); font-weight: 600; }
+
+  /* Info chips */
+  .chips {
+    display: flex; gap: 10px;
+    justify-content: center; flex-wrap: wrap;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s 0.38s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #eef3fb; border: 1px solid #c8d9f0;
+    color: var(--navy); font-size: 12px; font-weight: 500;
+    padding: 5px 12px; border-radius: 20px; letter-spacing: 0.02em;
+  }
+
+  /* Steps */
+  .steps {
+    background: #f4f7fc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    text-align: left;
+    animation: fadeUp 0.6s 0.40s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .steps-title {
+    font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.10em;
+    color: var(--navy); margin-bottom: 10px;
+  }
+
+  .step {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed #ccd8ee;
+    font-size: 13px; color: var(--text); line-height: 1.5;
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    min-width: 22px; height: 22px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: var(--white); border-radius: 50%;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 1px; flex-shrink: 0;
+  }
+
+  /* CTA Button */
+  .btn-wrap {
+    animation: fadeUp 0.6s 0.46s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    gap: 10px; width: 100%; max-width: 320px;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
+    text-decoration: none; border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,51,102,0.30), 0 1px 3px rgba(0,0,0,0.12);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+
+  .btn-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.12), transparent);
+    opacity: 0; transition: opacity 0.2s;
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,51,102,0.35), 0 2px 6px rgba(0,0,0,0.12);
+  }
+
+  .btn-cta:hover::before { opacity: 1; }
+  .btn-cta:active { transform: translateY(0); }
+
+  .btn-arrow { transition: transform 0.2s; font-size: 18px; }
+  .btn-cta:hover .btn-arrow { transform: translateX(4px); }
+
+  .notice {
+    margin-top: 16px; font-size: 11.5px;
+    color: var(--muted); line-height: 1.6;
+    animation: fadeUp 0.6s 0.52s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  /* Footer */
+  .card-footer {
+    background: linear-gradient(135deg, var(--navy), #004080);
+    padding: 16px 32px; text-align: center;
+    color: rgba(255,255,255,0.70);
+    font-size: 11px; letter-spacing: 0.04em; font-style: italic;
+  }
+
+  .card-footer span { color: rgba(255,255,255,0.35); margin: 0 6px; }
+
+  @media (max-width: 480px) {
+    .card-header, .card-body { padding-left: 24px; padding-right: 24px; }
+    .form-badge { font-size: 16px; }
+    .description { font-size: 13.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="accent-bar"></div>
+
+  <!-- Header -->
+  <div class="card-header">
+    <div class="logo-ring">
+      <div class="logo-inner">
+        <img src="https://drive.google.com/thumbnail?id=1aZk30Wt-SBo5URezAFNHq71mCVsM7Yc6&sz=w120"
+             alt="ICMHS Logo" onerror="this.style.display='none'">
+      </div>
+    </div>
+    <div class="college-name">Imperial College of Medical &amp; Health Sciences</div>
+    <div class="college-tagline">Committed to Professional Excellence</div>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+
+    <div class="form-badge">
+      <span class="badge-icon">🎓</span>
+      Transcript &amp; Certificate Collection
+    </div>
+
+    <p class="description">
+      This form is intended for students <strong>requesting collection</strong>
+      of their <strong>academic transcripts</strong> or
+      <strong>certificates</strong>. A booking slot will be automatically
+      assigned for you to collect your documents from the Registrar's Office.
+    </p>
+
+    <div class="chips">
+      <span class="chip">📄 Transcripts</span>
+      <span class="chip">🏅 Certificates</span>
+      <span class="chip">📅 Auto-Scheduled</span>
+      <span class="chip">✅ KNEC &amp; CDACC</span>
+    </div>
+
+    <div class="steps">
+      <div class="steps-title">How it works</div>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>Fill in the booking form with your registration details</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>A collection date is automatically assigned (Tuesdays &amp; Fridays)</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>Receive a confirmation email with your booking slip &amp; QR code</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>Present your printed slip at the Registrar's Office on the assigned date</div>
+      </div>
+    </div>
+
+    <div class="btn-wrap">
+      <a class="btn-cta"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSemHEjq4HzOUSvbACpqyhJzff-JVpL8CWSy_zJHGWsggh-Lsg/viewform"
+         target="_blank" rel="noopener">
+        Book Now
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+
+    <p class="notice">
+      You will be redirected to a secure Google Form.<br>
+      Ensure you are signed into your institutional email before proceeding.
+    </p>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="card-footer">
+    © 2026 Imperial College of Medical and Health Sciences
+    <span>|</span>
+    Committed to Professional Excellence
+  </div>
+</div>
+
+</body>
+</html>
